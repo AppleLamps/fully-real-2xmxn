@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+my_results/
+my_*.json
