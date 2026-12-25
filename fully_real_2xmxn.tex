@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Real tensors of format \texorpdfstring{$2\times m\times n$}{2 x m x n} with all singular vector tuples real}
+\author{Apple Lamps}
+\date{December 24, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Friedland and Ottaviani showed that a generic tensor of format $n_1\times\cdots\times n_d$ has a fixed finite number $c(n_1,\dots,n_d)$ of complex singular vector tuples. Problem~12 of Gesmundo's list ``Geometry of Tensors: Open problems and research directions'' asks whether some real tensor has all of them real. We answer this for every format $2\times m\times n$. The construction takes the two slices to be $\operatorname{diag}(\cos p_i)$ and $\operatorname{diag}(\sin p_i)$ and perturbs them slightly. Then all squared singular value curves of the pencil $A\cos t+B\sin t$ are translates of one cosine, every crossing of two curves turns into an avoided crossing with two real critical points, and the total equals $c(2,m,n)$. Interval-arithmetic certificates for explicit tensors up to $2\times 6\times 7$ agree with the proof.
+\end{abstract}
+
+\noindent\textbf{Note on authorship.} The proof, the computer checks and this text were produced with an AI system (Claude, by Anthropic), working at the direction of the author. No expert has reviewed the argument yet.
+
+\section{The problem}\label{sec:problem}
+
+Let $T\in\R^{n_1}\otimes\cdots\otimes\R^{n_d}$. A \emph{singular vector tuple} of $T$ with singular value $s$ is a tuple $(x_1,\dots,x_d)$ of nonzero vectors with
+\[
+T(x_1,\dots,x_{k-1},\,\cdot\,,x_{k+1},\dots,x_d)=s\,x_k\qquad(k=1,\dots,d),
+\]
+considered up to rescaling each $x_k$; over $\R$ these are the critical points of the rank-one approximation problem, as observed by Lim~\cite{Lim05}. Friedland and Ottaviani~\cite[Theorem~1]{FO14} proved that a generic complex tensor has exactly $c(n_1,\dots,n_d)$ singular vector tuples with nonzero singular value, all simple, where $c$ is the coefficient of $\prod_i h_i^{n_i-1}$ in $\prod_i(\hat h_i^{\,n_i}-h_i^{n_i})/(\hat h_i-h_i)$ with $\hat h_i=\sum_{j\ne i}h_j$. In particular a generic real tensor has at most $c$ real ones.
+
+Gesmundo~\cite[Problem~12, \S2.3]{Ges23} asks whether this bound is attained:
+
+\begin{quote}
+Given real vector spaces $V_1,\dots,V_d$, does there exist a tensor $T\in V_1\otimes\cdots\otimes V_d$ with $c$ critical points defined over the real numbers?
+\end{quote}
+
+For matrices the answer is yes. For symmetric tensors and eigenvectors the analogous question was answered by Kozhasov~\cite{Koz18}. The survey records that little is known in the non-symmetric setting beyond matrices. The $2\times2\times2$ case can be read off from the orthogonally decomposable tensors of Robeva and Seigal~\cite{RS17}. We found no earlier answer for other formats.
+
+\begin{theorem}\label{thm:main}
+For all integers $m,n\ge1$ there is a real tensor $T\in\R^2\otimes\R^m\otimes\R^n$ all of whose $c(2,m,n)$ complex singular vector tuples are real. Moreover, such tensors form a nonempty open subset of $\R^2\otimes\R^m\otimes\R^n$.
+\end{theorem}
+
+Since the format is symmetric in the last two factors we assume $m\le n$ throughout.
+
+\section{The count}
+
+\begin{lemma}\label{lem:count}
+For $m\le n$,
+\[
+c(2,m,n)=\begin{cases} m(2m-1), & n=m,\\ 2m^2, & n>m.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+With exponents $(1,m-1,n-1)$, $c(2,m,n)$ is the coefficient of $h_1h_2^{m-1}h_3^{n-1}$ in $P_1P_2P_3$, where
+\[
+P_1=h_1+h_2+h_3,\quad P_2=\sum_{i=0}^{m-1}(h_1+h_3)^i h_2^{\,m-1-i},\quad P_3=\sum_{j=0}^{n-1}(h_1+h_2)^j h_3^{\,n-1-j}.
+\]
+Write $S(k)=k(k+1)/2$ and sort the terms by the variable taken from $P_1$.
+
+If $P_1$ contributes $h_1$, we need the coefficient of $h_2^{m-1}h_3^{n-1}$ in $P_2P_3$ at $h_1=0$, which is $\sum_{i,j}h_3^ih_2^{m-1-i}h_2^jh_3^{n-1-j}$; the exponent conditions force $j=i$, so this contributes $\min(m,n)$.
+
+If $P_1$ contributes $h_2$, exactly one factor $h_1$ comes from $P_2$ or $P_3$. Taking it from $(h_1+h_3)^i$ gives a factor $i$ and forces $j=i-1$; this contributes $S(\min(m-1,n))$. Taking it from $(h_1+h_2)^j$ gives a factor $j$ and forces $i=j$; this contributes $S(\min(m-1,n-1))$.
+
+If $P_1$ contributes $h_3$, the same bookkeeping gives $S(\min(m-1,n-1))$ from $P_2$ (with $j=i$) and $S(\min(m,n-1))$ from $P_3$ (with $j=i+1$).
+
+For $n=m$ the total is $m+4S(m-1)=m(2m-1)$. For $n>m$ it is $m+3S(m-1)+S(m)=2m^2$.
+\end{proof}
+
+\section{Singular tuples as critical points of a pencil}
+
+Write $T=(A,B)$ with $A,B\in\R^{m\times n}$, so that $T(x,y,z)=x_1\,y^{\top}Az+x_2\,y^{\top}Bz$. For $t\in\R$ put
+\[
+x(t)=(\cos t,\sin t),\qquad M(t)=A\cos t+B\sin t,\qquad S(t)=M(t)M(t)^{\top}.
+\]
+Since $M(t+\pi)=-M(t)$, everything below lives on the circle $\R/\pi\mathbb{Z}$, which parametrizes the real projective line of the first factor. Let $\lambda(t)$ denote an eigenvalue of $S(t)$, that is, a squared singular value of $M(t)$.
+
+\begin{lemma}\label{lem:crit}
+Let $t_0\in\R/\pi\mathbb{Z}$ and let $\lambda_0>0$ be a simple eigenvalue of $S(t_0)$. Let $\lambda(t)$ be the analytic branch through $\lambda_0$, and suppose $\lambda'(t_0)=0$. Let $(y,z)$ be a unit singular pair of $M(t_0)$ for $\sigma=\sqrt{\lambda_0}$. Then $(x(t_0),y,z)$ is a real singular vector tuple of $T$ with singular value $\sigma$. Distinct pairs $(t_0,\lambda_0)$ give distinct tuples.
+\end{lemma}
+
+\begin{proof}
+The relations $M(t_0)z=\sigma y$ and $M(t_0)^{\top}y=\sigma z$ are the second and third equations. Near $t_0$ the singular value $\sigma(t)=\sqrt{\lambda(t)}$ is analytic and $\sigma'(t_0)=y^{\top}M'(t_0)z=-\sin t_0\,(y^{\top}Az)+\cos t_0\,(y^{\top}Bz)$. Hence $\lambda'(t_0)=0$ says that $v=(y^{\top}Az,\,y^{\top}Bz)$ is orthogonal to $(-\sin t_0,\cos t_0)$, so $v$ is a multiple of $x(t_0)$. Its inner product with $x(t_0)$ is $y^{\top}M(t_0)z=\sigma$, so $v=\sigma\,x(t_0)$, which is the first equation. Different points of $\R/\pi\mathbb{Z}$ give different points $[x]$ of the projective line; at the same $t_0$, different simple singular values give different $[y]$.
+\end{proof}
+
+Call such a critical point \emph{nondegenerate} if $\lambda''(t_0)\ne0$.
+
+\begin{lemma}\label{lem:open}
+If $T$ has $K$ nondegenerate critical points as in Lemma~\ref{lem:crit}, then so does every real tensor in a neighbourhood of $T$.
+\end{lemma}
+
+\begin{proof}
+Near a simple eigenvalue, the branch $\lambda(t;T')$ is real-analytic in $(t,T')$. The implicit function theorem applied to $\partial_t\lambda(t;T')=0$ at $(t_0,T)$ gives a nearby nondegenerate critical point for each $T'$ near $T$, and positivity and simplicity are open conditions.
+\end{proof}
+
+\begin{proposition}\label{prop:reduce}
+If some real tensor of format $2\times m\times n$ has at least $c(2,m,n)$ nondegenerate critical points as in Lemma~\ref{lem:crit}, then Theorem~\ref{thm:main} holds for this format.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:open} there is an open set $U$ of real tensors each having at least $c=c(2,m,n)$ distinct real singular vector tuples with nonzero singular value. By \cite[Theorem~1]{FO14} there is a proper Zariski closed set $Z$ such that every tensor outside $Z$ has exactly $c$ complex singular vector tuples with nonzero singular value, all simple, and no zero singular value. The set $U\setminus Z$ is open and nonempty, and every tensor in it has exactly $c$ complex singular vector tuples, at least $c$ of them real, so all of them are real.
+\end{proof}
+
+\section{The construction}\label{sec:construction}
+
+Fix phases $p_1,\dots,p_m\in\R/\pi\mathbb{Z}$ and set
+\[
+A_0=\bigl[\operatorname{diag}(\cos p_1,\dots,\cos p_m)\ \big|\ 0\bigr],\qquad
+B_0=\bigl[\operatorname{diag}(\sin p_1,\dots,\sin p_m)\ \big|\ 0\bigr],
+\]
+padded with $n-m$ zero columns. Then $M_0(t)=[\operatorname{diag}(\cos(t-p_i))\mid0]$ and $S_0(t)=\operatorname{diag}(g_i(t))$ with
+\[
+g_i(t)=\cos^2(t-p_i)=\tfrac12+\tfrac12\cos 2(t-p_i).
+\]
+All $m$ curves are translates of one cosine. The special points of this picture are
+\begin{itemize}
+\item the maximum of $g_i$ at $t=p_i$, with $g_i=1$ and $g_i''=-2$;
+\item the zero of $g_i$ at $t=p_i+\pi/2$, with $g_i=0$ and $g_i''=2$;
+\item the crossings of $g_i$ and $g_j$, the solutions of $\cos2(t-p_i)=\cos2(t-p_j)$, which are exactly two points of $\R/\pi\mathbb{Z}$ for each pair $i<j$.
+\end{itemize}
+We call the phases \emph{generic} if all these special points are pairwise distinct in $\R/\pi\mathbb{Z}$. This excludes finitely many linear relations among the $p_i$. It implies that at each special point only the curves named in its definition take the special value: for instance no third curve passes through a crossing, and at the maximum (zero) of $g_i$ every other curve is below $1$ (above $0$).
+
+\begin{lemma}\label{lem:slopes}
+At a crossing $t^*$ of $g_i$ and $g_j$ we have $0<g_i(t^*)<1$ and $g_i'(t^*)=-g_j'(t^*)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Put $u=2(t^*-p_i)$ and $w=2(t^*-p_j)$, so $\cos u=\cos w$ and $u\not\equiv w\pmod{2\pi}$ since $p_i\ne p_j$. Then $w\equiv-u$, hence $\sin w=-\sin u$, which gives $g_j'=-\sin w=\sin u=-g_i'$. If $\sin u=0$ then $u\equiv w\equiv 0$ or $u\equiv w\equiv\pi$, which is excluded. So the slope is nonzero, and the value $\tfrac12(1+\cos u)$ lies strictly between $0$ and $1$.
+\end{proof}
+
+Now let $T_\eps=(A_0+\eps E_A,\;B_0+\eps E_B)$ with $E=(E_A,E_B)$ generic and $\eps>0$ small, and write $E(t)=E_A\cos t+E_B\sin t$, $S_\eps(t)=M_\eps(t)M_\eps(t)^{\top}$. We count nondegenerate critical points of eigenvalue branches of $S_\eps$ near each special point. Each special point has a neighbourhood in $t$, and a group of eigenvalues near the special value that stays separated from the other eigenvalues there; distinct special points give distinct critical points, and the two branches at a crossing are distinct eigenvalues.
+
+\paragraph{Maxima.} Near $t=p_i$ the eigenvalue near $1$ is simple, and its branch $\lambda(t,\eps)$ is analytic in $(t,\eps)$ with $\lambda(t,0)=g_i(t)$. Since $g_i$ has a nondegenerate maximum at $p_i$, the implicit function theorem gives one nondegenerate critical point for small $\eps$, with value near $1$. This gives $m$ critical points.
+
+\paragraph{Zeros, when $n>m$.} Near $t=p_i+\pi/2$ the smallest eigenvalue is simple, with $\lambda(t,0)=g_i(t)$ having a nondegenerate minimum. For small $\eps$ it has one nondegenerate critical point. Its value is positive as soon as $M_\eps(t)$ has full rank $m$ for every $t$. Matrices of rank below $m$ form a set of codimension $n-m+1\ge2$, and the map $(t,E)\mapsto M_0(t)+\eps E(t)$ is a submersion in the $E$ variables, so for $E$ outside a set of measure zero the curve $t\mapsto M_\eps(t)$ misses this set. This gives $m$ further critical points when $n>m$. When $n=m$ we do not count these points.
+
+\paragraph{Crossings.} Let $t^*$ be a crossing of $g_i$ and $g_j$ and put $g^*=g_i(t^*)$. For $(t,\eps)$ near $(t^*,0)$ the two eigenvalues of $S_\eps(t)$ near $g^*$ are separated from the rest. By analytic perturbation theory for symmetric matrices \cite[Ch.~II]{Kato} the spectral projector onto their sum is analytic, and its range has an analytic orthonormal basis $u_1(t,\eps),u_2(t,\eps)$ with $u_1(t,0)=e_i$, $u_2(t,0)=e_j$. In this basis $S_\eps$ restricts to a real symmetric $2\times2$ matrix
+\[
+H(t,\eps)=\begin{pmatrix}\alpha&\beta\\ \beta&\delta\end{pmatrix},\qquad H(t,0)=\operatorname{diag}(g_i(t),g_j(t)),
+\]
+with eigenvalues $\lambda_\pm=\mu\pm\sqrt{\nu^2+\beta^2}$, where $\mu=(\alpha+\delta)/2$ and $\nu=(\alpha-\delta)/2$.
+
+\emph{The off-diagonal term.} Write $u_k=u_k(t,0)+\eps v_k+O(\eps^2)$. Orthonormality gives $e_i^{\top}v_2+v_1^{\top}e_j=0$, and
+\[
+\beta=\eps\bigl(g_j\,v_1^{\top}e_j+g_i\,e_i^{\top}v_2+(S_1)_{ij}\bigr)+O(\eps^2),\qquad S_1=M_0E^{\top}+EM_0^{\top}.
+\]
+At $t^*$ the first two terms cancel because $g_i=g_j$, so $\beta=\eps b(t,\eps)$ with
+\[
+b(t^*,0)=(S_1)_{ij}(t^*)=\cos(t^*-p_i)\,E(t^*)_{ji}+\cos(t^*-p_j)\,E(t^*)_{ij}.
+\]
+Since $\cos(t^*-p_i)\ne0$ by Lemma~\ref{lem:slopes}, this is a nonzero linear form in $E$, so $\beta_1:=b(t^*,0)\ne0$ for generic $E$.
+
+\emph{The diagonal terms.} By Lemma~\ref{lem:slopes}, $\partial_t\nu(t^*,0)=\tfrac12(g_i'-g_j')=g_i'(t^*)=:k\ne0$ and $\partial_t\mu(t^*,0)=\tfrac12(g_i'+g_j')=0$. The second identity is where equal amplitudes are used.
+
+\emph{Rescaling.} By the implicit function theorem $\nu(\cdot,\eps)$ has a zero $t_0(\eps)$ near $t^*$, and $\nu=(t-t_0)\,a(t,\eps)$ with $a$ analytic and $a(t^*,0)=k$. Put $t=t_0(\eps)+\eps\tau$ with $|\tau|\le L$. Then
+\[
+\sqrt{\nu^2+\beta^2}=\eps\,G(\tau,\eps),\qquad G(\tau,\eps)=\sqrt{\tau^2a^2+b^2},
+\]
+which is analytic in $(\tau,\eps)$ near $\eps=0$ because $b\ne0$ there, with $G(\tau,0)=\sqrt{k^2\tau^2+\beta_1^2}$. Since $\tfrac{d}{dt}=\eps^{-1}\partial_\tau$,
+\[
+\lambda_\pm'(t)=\partial_t\mu\bigl(t_0+\eps\tau,\eps\bigr)\pm\partial_\tau G(\tau,\eps)=:F_\pm(\tau,\eps).
+\]
+Here $\partial_t\mu(t_0+\eps\tau,\eps)=O(\eps)$ together with its $\tau$-derivative, because $\partial_t\mu(t^*,0)=0$. So $F_\pm$ is analytic with
+\[
+F_\pm(\tau,0)=\pm\frac{k^2\tau}{\sqrt{k^2\tau^2+\beta_1^2}},
+\]
+which has a simple zero at $\tau=0$ with $\partial_\tau F_\pm(0,0)=\pm k^2/|\beta_1|\ne0$. The implicit function theorem gives, for small $\eps$, a zero $\tau_\pm(\eps)$ of $F_\pm(\cdot,\eps)$ with $\partial_\tau F_\pm\ne0$ there, so $\lambda_\pm''=\eps^{-1}\partial_\tau F_\pm\ne0$. Thus the upper branch has a nondegenerate minimum and the lower branch a nondegenerate maximum, both with value near $g^*>0$. They are simple eigenvalues, split by $2\eps G\ge\eps|\beta_1|$ from each other and by a fixed gap from the others. This gives $2$ critical points per crossing, and $2\binom m2$ crossings give $2m(m-1)$.
+
+\paragraph{Total.} For small $\eps$ the tensor $T_\eps$ has at least
+\[
+m+2m(m-1)=m(2m-1)\quad(n=m),\qquad m(2m-1)+m=2m^2\quad(n>m)
+\]
+nondegenerate critical points as in Lemma~\ref{lem:crit}. By Lemma~\ref{lem:count} this is $c(2,m,n)$, and Proposition~\ref{prop:reduce} proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+The rescaling shows what goes wrong without equal amplitudes. If $\partial_t\mu(t^*,0)=\tfrac12(g_i'+g_j')\ne0$, the zero of $F_+(\cdot,0)$ exists only when $|g_i'+g_j'|<|g_i'-g_j'|$, that is, when the two slopes at the crossing have opposite signs. A crossing with slopes of the same sign produces no critical points. This explains why a perturbed pencil $(I,D)$ with $D$ diagonal gives a full count only for some perturbations.
+\end{remark}
+
+\begin{remark}
+Lemma~\ref{lem:count} also shows that the three kinds of special points match the three groups of terms in the Friedland--Ottaviani coefficient: $\min(m,n)=m$ maxima, $4S(m-1)$ crossing points, and $S(m)-S(m-1)=m$ lifted zeros when $n>m$.
+\end{remark}
+
+\section{Computer checks}
+
+The scripts accompanying this note (see the file \texttt{README.txt}) check the theorem independently of the proof.
+
+\begin{itemize}
+\item \emph{Certificates.} For an explicit tensor, rounded to dyadic rationals with denominator $2^{30}$ so that it is exact, a Krawczyk interval test in 140-bit arithmetic on a box of radius $10^{-12}$ around each approximate root proves a unique nondegenerate root of the system
+$T(\cdot,y,z)=s x,\ T(x,\cdot,z)=s y,\ T(x,y,\cdot)=s z,\ x^{\top}x=1$ in the box. The program then checks that the $8$ sign images of all boxes are pairwise disjoint, so the roots give distinct projective tuples. Certified formats with all $c$ tuples real are listed in Table~\ref{tab:cert}. A random $2\times3\times3$ tensor certifies only $9$ of $15$ and is rejected, as a control.
+\item \emph{The construction for larger $m$.} With $\eps=10^{-4}$ the construction produced the full count for $2\times m\times m$ and $2\times m\times(m+1)$ with $m=7,8,10$ and two random seeds each. With $\eps=10^{-2}$ some of these cases fall short by $2$ to $6$, which is consistent with the requirement that $\eps$ be small compared with the spacing of crossings.
+\item \emph{The slope rule.} With unequal amplitudes $r_i\cos(t-p_i)$ the number of real critical points was predicted from the unperturbed curves as $m$ plus $2$ for every crossing with slopes of opposite sign. The prediction matched the computed count in $12$ of $12$ trials ($m=3,\dots,6$).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrl}
+\toprule
+format & $c$ & origin of the tensor\\
+\midrule
+$2\times2\times2$ & 6 & perturbed diagonal tensor\\
+$2\times2\times3$ & 8 & numerical search\\
+$2\times3\times3$ & 15 & numerical search\\
+$2\times3\times4$ & 18 & growth from $2\times3\times3$\\
+$2\times3\times5$ & 18 & growth from $2\times3\times4$\\
+$2\times4\times4$ & 28 & growth from $2\times3\times4$\\
+$2\times4\times5$ & 32 & growth from $2\times4\times4$\\
+$2\times5\times5$ & 45 & construction of \S\ref{sec:construction}\\
+$2\times5\times6$ & 50 & construction of \S\ref{sec:construction}\\
+$2\times6\times6$ & 66 & construction of \S\ref{sec:construction}\\
+$2\times6\times7$ & 72 & construction of \S\ref{sec:construction}\\
+$3\times3\times3$ & 37 & perturbed diagonal tensor\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Formats with an interval-certified real tensor whose $c$ singular vector tuples are all real.}\label{tab:cert}
+\end{table}
+
+\section{What stays open}
+
+Problem~12 remains open for formats with no factor of dimension $2$ beyond $3\times3\times3$, and for order $d\ge4$. Numerical searches reached $51$ of $55$ real tuples for $3\times3\times4$ and $16$ of $24$ for $2\times2\times2\times2$. With three or more slices the eigenvalue functions of $\sum_k x_kT_k$ live on the real projective plane or higher, where degenerate eigenvalues have codimension $2$ and survive small perturbations as conical points. The one-parameter argument above therefore does not carry over directly. For $2\times2\times2\times2$, perturbing an orthogonally decomposable tensor cannot work, since such a tensor already has fixed points that are not real~\cite{RS17}.
+
+A separate result, an identification of the Friedland--Ottaviani counts for partially symmetric tensors with counts of words, is not part of this note.
+
+\begin{thebibliography}{9}
+
+\bibitem{FO14} S.~Friedland and G.~Ottaviani, \emph{The number of singular vector tuples and uniqueness of best rank-one approximation of tensors}, Found. Comput. Math. \textbf{14} (2014), 1209--1242. doi:10.1007/s10208-014-9194-z. arXiv:1210.8316.
+
+\bibitem{Ges23} F.~Gesmundo, \emph{Geometry of Tensors: Open problems and research directions}, arXiv:2304.10570, 2023.
+
+\bibitem{Kato} T.~Kato, \emph{Perturbation Theory for Linear Operators}, Classics in Mathematics, Springer, Berlin, 1995 (reprint of the 1980 edition).
+
+\bibitem{Koz18} K.~Kozhasov, \emph{On fully real eigenconfigurations of tensors}, SIAM J. Appl. Algebra Geom. \textbf{2} (2018), no.~2, 339--347. doi:10.1137/17M1145902. arXiv:1707.04005.
+
+\bibitem{Lim05} L.-H.~Lim, \emph{Singular values and eigenvalues of tensors: a variational approach}, Proceedings of the IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing (CAMSAP '05), Vol.~1 (2005), 129--132.
+
+\bibitem{RS17} E.~Robeva and A.~Seigal, \emph{Singular vectors of orthogonally decomposable tensors}, Linear Multilinear Algebra \textbf{65} (2017), no.~12, 2457--2471. doi:10.1080/03081087.2016.1277508. arXiv:1603.09004.
+
+\end{thebibliography}
+
+\end{document}
